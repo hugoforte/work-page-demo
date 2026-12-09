@@ -9,7 +9,7 @@
     <script>
 // Demo only: no broker. The page's reads are answered from made-up data, its times moved to the viewer's now.
 (() => {
-  const page = {"schemaVersion":"work-overview-private-page/v1","overview":{"generatedAt":"2026-12-04T08:00:00.0000000Z","privacy":"Private · made-up data only","sources":[{"id":"personal","name":"Personal","owner":"Personal chief","threadUrl":"https://t3.example.com/demo/personal-chief","observedAt":"2026-12-04T07:30:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":"work-page-repo","project":"work-page","status":"PR open, CI green.","next":"Take the recommended picks.","blocker":null,"category":"review","hugoAsks":[{"text":"Read-only /new/ is ready.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"PR","url":"https://github.com/example/work-page/pull/2"},{"label":"Thread","url":"https://t3.example.com/demo/thread-1"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":true,"rigActivityAt":"2026-12-04T07:45:00.0000000Z","rigRepos":["work-page"],"rigWarning":null,"hugoAction":"Read-only /new/ is ready.","hugoActionUntil":null,"key":"work-page-repo","title":"Work page: read-only stage","ask":{"client":"personal","expiresAt":"2026-12-05T15:00:00Z","context":{"kind":"work","ticket":"https://github.com/example/notes/issues/9","work":"https://github.com/example/notes/blob/main/work/work-page-repo/context.md","prs":["https://github.com/example/work-page/pull/2"],"author":"Hugo"}},"stage":"review","stageSince":"2026-12-04T06:00:00Z"},{"workId":null,"project":"shell-config","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Rotate the token at the desk.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"Issue","url":"https://github.com/example/shell-config/issues/157"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":"Rotate the token at the desk.","hugoActionUntil":null,"key":"shell-config issue 157","title":"Rotate a token"},{"workId":null,"project":"rig","status":"Running.","next":"Nothing yet.","blocker":null,"category":"active","hugoAsks":[],"links":[],"observedAt":"2026-12-02T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"quiet-work","title":"Background work","stage":"waiting on Robin","stageSince":"2026-12-01T09:00:00Z"},{"workId":"replay-sync","project":"replay","status":"Merged; checking the nightly sync on the desk.","next":"Read the 02:00 run log.","blocker":null,"category":"active","hugoAsks":[],"links":[{"label":"PR","url":"https://github.com/example/replay/pull/41"},{"label":"Thread","url":"https://t3.example.com/demo/replay-thread"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"replay-sync","title":"Replay: sync the watch list","stage":"verifying","stageSince":"2026-12-04T07:30:00Z"},{"workId":"rig-update","project":"rig","status":"Every machine is on the new rig.","next":"Close the work.","blocker":null,"category":"active","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"rig-update","title":"Rig: update on every machine","stage":"done","stageSince":"2026-12-04T08:30:00Z"},{"workId":"landed-work","project":"shell-config","status":"Merged and verified on both machines.","next":"Done.","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"landed-work","title":"Shell config: one shell profile","closedAs":"landed","closedAt":"2026-12-04T07:15:00.0000000Z"},{"workId":null,"project":"rig","status":"Answered by Hugo.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"old-ask (closed, observed 2026-12-03T10:00:00Z)","title":"An answered ask","closedAt":"2026-12-04T06:00:00.0000000Z"}]},{"id":"globex","name":"Globex","owner":"Globex chief","threadUrl":"https://t3.example.com/demo/globex-chief","observedAt":"2026-12-04T06:00:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":null,"project":"globex-search","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Review the cache PR.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"PR","url":"https://github.com/example/globex-search/pull/728"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"globex-search PR 728","title":"Cache layer review","stage":"waiting on platform","stageSince":"2026-12-03T15:00:00Z"},{"workId":"gx-12-sync","project":"globex-search","status":"PR open, CI pending.","next":"Wait for CI.","blocker":null,"category":"active","hugoAsks":[],"links":[{"label":"Ticket","url":"https://linear.app/example/issue/GX-12"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"gx-12-sync","title":"Sync job retries","stage":"PR open","stageSince":"2026-12-04T05:00:00Z"},{"workId":"gx-9-cache","project":"globex-search","status":"Abandoned: the cache did not pay off.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"gx-9-cache","title":"Cache experiment","closedAs":"abandoned","closedAt":"2026-12-04T07:40:00.0000000Z"}]},{"id":"initech","name":"Acme","owner":"Initech chief","threadUrl":"https://t3.example.com/demo/initech-chief","observedAt":"2026-12-03T18:00:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":null,"project":"Acme","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Pick a release window.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"Ticket","url":"https://example.atlassian.net/browse/OPS-2061"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2061","title":"Release window","stage":"building","stageSince":"2026-12-03T17:00:00Z"},{"workId":null,"project":"Acme","status":"Code done; Robin reviews the export format.","next":"Robin answers on the format.","blocker":"Robin reviews the export format.","category":"active","hugoAsks":[],"links":[{"label":"Ticket","url":"https://example.atlassian.net/browse/OPS-2070"},{"label":"PR","url":"https://github.com/example/billing-web/pull/890"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2070","title":"Invoice export","stage":"waiting on Robin","stageSince":"2026-12-03T09:00:00Z"},{"workId":null,"project":"Acme","status":"Released to production.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2050","title":"Route sheet fix","closedAt":"2026-12-04T06:30:00.0000000Z"}]}]},"snapshot":{"schemaVersion":"work-overview-served-snapshot/v1","revision":"sha256:c4b333600e7f64e3858104f2ebaf293fe1dbce7adf041fe6a744d5821a1214bf","generatedAt":"2026-12-04T08:00:00.0000000Z","cards":[{"schemaVersion":"work-overview-action-card/v4","cardId":"personal:work-page-repo","chief":"personal-chief","context":"PR open, CI green.","evidenceLinks":[{"label":"PR","url":"https://github.com/example/work-page/pull/2"}],"threadLink":"https://t3.example.com/demo/thread-1","riskLevel":"unrated","source":"personal","workKey":"work-page-repo","project":"work-page","title":"Work page: read-only stage","hugoAction":"TL;DR: read-only /new/ is ready. (chief report)","recommendedAction":"Take the recommended picks.","tldr":"Read-only /new/ is ready for review.","decisions":[{"question":"Which layout first?","choices":[{"label":"Plain phone layout","recommended":true,"replyText":"Plain phone layout first."},{"label":"Desktop first","recommended":false,"replyText":"Desktop first."}]},{"question":"Merge https://github.com/example/work-page/pull/2?","choices":[{"label":"Merge (chief merges)","recommended":false,"replyText":"Merge it."},{"label":"I'll merge it myself","recommended":false,"replyText":"I'll merge it myself."},{"label":"Hold","recommended":false,"replyText":"Hold the merge."}]}],"then":"The chief starts the actions stage.","detailsLink":{"label":"Design notes","url":null,"evidenceId":"f5ef0349b227a750bae160178b1d0516744dba02b8b0ff11b44d0c8a5820650e"},"askIssues":[],"allowedIntents":["hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:eb9ebe2b5fc54b731e1be7bd267c10fc003799654850f2deb0f3b3f11d900953"},{"schemaVersion":"work-overview-action-card/v3","cardId":"globex:globex-search PR 728","chief":"globex-chief","context":"","evidenceLinks":[],"threadLink":null,"riskLevel":"unrated","source":"globex","workKey":"globex-search PR 728","project":"globex-search","title":"Cache layer review","hugoAction":"TL;DR: review the cache PR. (chief report)","recommendedAction":"Review it today.","tldr":"Review the cache PR.","decisions":[{"question":"Review now?","choices":[]}],"then":null,"detailsLink":{"label":"PR","url":"https://github.com/example/globex-search/pull/728"},"askIssues":["decision_without_choices"],"allowedIntents":["hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:41f2c3171e2257730b626a8c2c41af261193668f6b21cd6ba24c808ef8aa8eb2"},{"schemaVersion":"work-overview-action-card/v2","cardId":"initech:OPS-2061","chief":"initech-chief","context":"","evidenceLinks":[],"threadLink":null,"riskLevel":"low","source":"initech","workKey":"OPS-2061","project":"Acme","title":"Release window","hugoAction":"Pick a release window. (chief report)","recommendedAction":"Thursday evening.","allowedIntents":["accept_recommendation","hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:225b8e57e3c019e57669b299bfa57f88d0d6212af87fdadb44049d453b018063"}]}};
+  const page = {"schemaVersion":"work-overview-private-page/v1","overview":{"generatedAt":"2026-12-04T08:00:00.0000000Z","privacy":"Private · made-up data only","sources":[{"id":"personal","name":"Personal","owner":"Personal chief","threadUrl":"https://t3.example.com/demo/personal-chief","observedAt":"2026-12-04T07:30:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":"work-page-repo","project":"work-page","status":"PR open, CI green.","next":"Take the recommended picks.","blocker":null,"category":"review","hugoAsks":[{"text":"Read-only /new/ is ready.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"PR","url":"https://github.com/example/work-page/pull/2"},{"label":"Thread","url":"https://t3.example.com/demo/thread-1"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":true,"rigActivityAt":"2026-12-04T07:45:00.0000000Z","rigRepos":["work-page"],"rigWarning":null,"hugoAction":"Read-only /new/ is ready.","hugoActionUntil":null,"key":"work-page-repo","title":"Work page: read-only stage","ask":{"client":"personal","expiresAt":"2026-12-05T15:00:00Z","context":{"kind":"work","ticket":"https://github.com/example/notes/issues/9","work":"https://github.com/example/notes/blob/main/work/work-page-repo/context.md","prs":["https://github.com/example/work-page/pull/2"],"author":"Hugo"}},"stage":"review","stageSince":"2026-12-04T06:00:00Z"},{"workId":null,"project":"shell-config","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Rotate the token at the desk.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"Issue","url":"https://github.com/example/shell-config/issues/157"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":"Rotate the token at the desk.","hugoActionUntil":null,"key":"shell-config issue 157","title":"Rotate a token"},{"workId":null,"project":"rig","status":"Running.","next":"Nothing yet.","blocker":null,"category":"active","hugoAsks":[],"links":[],"observedAt":"2026-12-02T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"quiet-work","title":"Background work","stage":"waiting on Sam","stageSince":"2026-12-01T09:00:00Z"},{"workId":"replay-sync","project":"replay","status":"Merged; checking the nightly sync on the desk.","next":"Read the 02:00 run log.","blocker":null,"category":"active","hugoAsks":[],"links":[{"label":"PR","url":"https://github.com/example/replay/pull/41"},{"label":"Thread","url":"https://t3.example.com/demo/replay-thread"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"replay-sync","title":"Replay: sync the watch list","stage":"verifying","stageSince":"2026-12-04T07:30:00Z"},{"workId":"rig-update","project":"rig","status":"Every machine is on the new rig.","next":"Close the work.","blocker":null,"category":"active","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"rig-update","title":"Rig: update on every machine","stage":"done","stageSince":"2026-12-04T08:30:00Z"},{"workId":"landed-work","project":"shell-config","status":"Merged and verified on both machines.","next":"Done.","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"landed-work","title":"Shell config: one shell profile","closedAs":"landed","closedAt":"2026-12-04T07:15:00.0000000Z"},{"workId":null,"project":"rig","status":"Answered by Hugo.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"old-ask (closed, observed 2026-12-03T10:00:00Z)","title":"An answered ask","closedAt":"2026-12-04T06:00:00.0000000Z"}]},{"id":"globex","name":"Globex","owner":"Globex chief","threadUrl":"https://t3.example.com/demo/globex-chief","observedAt":"2026-12-04T06:00:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":null,"project":"globex-search","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Review the cache PR.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"PR","url":"https://github.com/example/globex-search/pull/728"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"globex-search PR 728","title":"Cache layer review","stage":"waiting on platform","stageSince":"2026-12-03T15:00:00Z"},{"workId":"gx-12-sync","project":"globex-search","status":"PR open, CI pending.","next":"Wait for CI.","blocker":null,"category":"active","hugoAsks":[],"links":[{"label":"Ticket","url":"https://linear.app/example/issue/GX-12"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"gx-12-sync","title":"Sync job retries","stage":"PR open","stageSince":"2026-12-04T05:00:00Z"},{"workId":"gx-9-cache","project":"globex-search","status":"Abandoned: the cache did not pay off.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"gx-9-cache","title":"Cache experiment","closedAs":"abandoned","closedAt":"2026-12-04T07:40:00.0000000Z"}]},{"id":"initech","name":"Acme","owner":"Initech chief","threadUrl":"https://t3.example.com/demo/initech-chief","observedAt":"2026-12-03T18:00:00.0000000Z","notificationState":"ok","notificationNote":null,"items":[{"workId":null,"project":"Acme","status":"","next":"","blocker":null,"category":"active","hugoAsks":[{"text":"Pick a release window.","label":"chief report","url":null,"age":"1h","stale":false}],"links":[{"label":"Ticket","url":"https://example.atlassian.net/browse/OPS-2061"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2061","title":"Release window","stage":"building","stageSince":"2026-12-03T17:00:00Z"},{"workId":null,"project":"Acme","status":"Code done; Sam reviews the export format.","next":"Sam answers on the format.","blocker":"Sam reviews the export format.","category":"active","hugoAsks":[],"links":[{"label":"Ticket","url":"https://example.atlassian.net/browse/OPS-2070"},{"label":"PR","url":"https://github.com/example/billing-web/pull/890"}],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2070","title":"Invoice export","stage":"waiting on Sam","stageSince":"2026-12-03T09:00:00Z"},{"workId":null,"project":"Acme","status":"Released to production.","next":"","blocker":null,"category":"closed","hugoAsks":[],"links":[],"observedAt":"2026-12-04T07:00:00.0000000Z","rigRecordFound":false,"rigActivityAt":null,"rigRepos":[],"rigWarning":null,"hugoAction":null,"hugoActionUntil":null,"key":"OPS-2050","title":"Route sheet fix","closedAt":"2026-12-04T06:30:00.0000000Z"}]}]},"snapshot":{"schemaVersion":"work-overview-served-snapshot/v1","revision":"sha256:c4b333600e7f64e3858104f2ebaf293fe1dbce7adf041fe6a744d5821a1214bf","generatedAt":"2026-12-04T08:00:00.0000000Z","cards":[{"schemaVersion":"work-overview-action-card/v4","cardId":"personal:work-page-repo","chief":"personal-chief","context":"PR open, CI green.","evidenceLinks":[{"label":"PR","url":"https://github.com/example/work-page/pull/2"}],"threadLink":"https://t3.example.com/demo/thread-1","riskLevel":"unrated","source":"personal","workKey":"work-page-repo","project":"work-page","title":"Work page: read-only stage","hugoAction":"TL;DR: read-only /new/ is ready. (chief report)","recommendedAction":"Take the recommended picks.","tldr":"Read-only /new/ is ready for review.","decisions":[{"question":"Which layout first?","choices":[{"label":"Plain phone layout","recommended":true,"replyText":"Plain phone layout first."},{"label":"Desktop first","recommended":false,"replyText":"Desktop first."}]},{"question":"Merge https://github.com/example/work-page/pull/2?","choices":[{"label":"Merge (chief merges)","recommended":false,"replyText":"Merge it."},{"label":"I'll merge it myself","recommended":false,"replyText":"I'll merge it myself."},{"label":"Hold","recommended":false,"replyText":"Hold the merge."}]}],"then":"The chief starts the actions stage.","detailsLink":{"label":"Design notes","url":null,"evidenceId":"f5ef0349b227a750bae160178b1d0516744dba02b8b0ff11b44d0c8a5820650e"},"askIssues":[],"allowedIntents":["hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:eb9ebe2b5fc54b731e1be7bd267c10fc003799654850f2deb0f3b3f11d900953"},{"schemaVersion":"work-overview-action-card/v3","cardId":"globex:globex-search PR 728","chief":"globex-chief","context":"","evidenceLinks":[],"threadLink":null,"riskLevel":"unrated","source":"globex","workKey":"globex-search PR 728","project":"globex-search","title":"Cache layer review","hugoAction":"TL;DR: review the cache PR. (chief report)","recommendedAction":"Review it today.","tldr":"Review the cache PR.","decisions":[{"question":"Review now?","choices":[]}],"then":null,"detailsLink":{"label":"PR","url":"https://github.com/example/globex-search/pull/728"},"askIssues":["decision_without_choices"],"allowedIntents":["hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:41f2c3171e2257730b626a8c2c41af261193668f6b21cd6ba24c808ef8aa8eb2"},{"schemaVersion":"work-overview-action-card/v2","cardId":"initech:OPS-2061","chief":"initech-chief","context":"","evidenceLinks":[],"threadLink":null,"riskLevel":"low","source":"initech","workKey":"OPS-2061","project":"Acme","title":"Release window","hugoAction":"Pick a release window. (chief report)","recommendedAction":"Thursday evening.","allowedIntents":["accept_recommendation","hold","ask_for_update","instruct","skip_for_now"],"cardRevision":"sha256:225b8e57e3c019e57669b299bfa57f88d0d6212af87fdadb44049d453b018063"}]}};
   const shift = Date.now() - 1796374800000;
   const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z$/;
   const KEY_TIME = / \(closed, observed (\d{4}-\d{2}-\d{2}T[^)]*)\)$/;
@@ -1025,6 +1025,8 @@ var DECISION_KEY = /^[a-z0-9][a-z0-9-]{0,39}$/;
 var looseObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
 var text = (v) => typeof v === "string" ? v : "";
 var textOrNull = (v) => typeof v === "string" ? v : null;
+
+var textOrNone = (v) => typeof v === "string" && v.trim() !== "" ? v : null;
 var list = (v) => Array.isArray(v) ? v : [];
 var links = (v) => list(v).flatMap((l) => {
 	const o = looseObject(l);
@@ -1063,10 +1065,10 @@ function parseItem(value, doc) {
 		rigWarning: textOrNull(o.rigWarning) || null,
 		hugoActionUntil: textOrNull(o.hugoActionUntil),
 		ask: o.ask ?? null,
-		stage: textOrNull(o.stage) || null,
+		stage: textOrNone(o.stage),
 		stageSince: textOrNull(o.stageSince),
 		closedAt: textOrNull(o.closedAt),
-		closedAs: textOrNull(o.closedAs) || null
+		closedAs: textOrNone(o.closedAs)
 	};
 }
 function parseSource(value, doc, skipped) {
@@ -2122,8 +2124,54 @@ function stageLabel(stage, category) {
 		default: return categoryLabel(category);
 	}
 }
+// src/model/tray.ts
+
+var DONE_FOR_MS = 864e5;
+
+var sentOf = (e) => e.sentAt ?? e.at;
+
+var recent = (closedCards, now) => closedCards.filter((c) => now - utcMs(c.closedAt) <= DONE_FOR_MS);
+
+function stepOf(card, answers, acks) {
+	const latest = answers.filter((e) => e.item.cardId === card.cardId && taken(e)).reduce((a, e) => a && sentOf(a) > sentOf(e) ? a : e, null);
+	if (!latest) return null;
+	const { eventId, k } = latest;
+	return k !== void 0 && acks.some((a) => a.eventId === eventId && a.k === k) ? "received" : "sent";
+}
+
+function currentAnswers(answers, closedCards, cards) {
+	const sources = new Map(cards.map((c) => [c.cardId, c.source]));
+	const closes = closedCards.filter((c) => sources.get(c.cardId) === c.source);
+	if (!closes.length) return [...answers];
+	return answers.filter((e) => !closes.some((c) => c.cardId === e.item.cardId && sentOf(e) <= utcMs(c.closedAt)));
+}
+
+var CLOSED_SUFFIX = / \(closed, observed \d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,7})?)?(?:Z|[+-]\d{2}:\d{2})\)$/;
+
+function closedItemOf(overview, c) {
+	return overview.sources.find((s) => s.id === c.source)?.items.find((i) => i.category === "closed" && i.key.replace(CLOSED_SUFFIX, "") === c.workKey) ?? null;
+}
+
+function titleOf(overview, c) {
+	return closedItemOf(overview, c)?.title || c.workKey;
+}
+
+function doneCards(overview, answers, now) {
+	return recent(overview.closedCards, now).filter((c) => answers.some((e) => e.item.cardId === c.cardId && taken(e) && sentOf(e) <= utcMs(c.closedAt))).map((c) => ({
+		cardId: c.cardId,
+		source: c.source,
+		workKey: c.workKey,
+		title: titleOf(overview, c),
+		outcome: c.outcome,
+		closedAt: utcMs(c.closedAt)
+	})).sort((a, b) => b.closedAt - a.closedAt);
+}
 var T3_THREAD$1 = /^https:\/\/t3\.example\.com\/[A-Za-z0-9._~-]+\/[A-Za-z0-9._~%-]+$/;
-var RENAMED = / \(closed, observed [^)]*\)$/;
+var CLOSES = [
+	"landed",
+	"abandoned",
+	"replaced"
+];
 var DAY = new Intl.DateTimeFormat("en-CA", {
 	timeZone: "Europe/Stockholm",
 	year: "numeric",
@@ -2132,6 +2180,7 @@ var DAY = new Intl.DateTimeFormat("en-CA", {
 });
 var finite = (n) => Number.isFinite(n) ? n : null;
 var isClosed = (item) => item.category === "closed";
+var isGone = (item) => isClosed(item) || item.rigWarning !== null;
 var inTab = (tab, item, source) => tab === "all" || clientOf(item, source) === tab;
 function rowLinks(item, card, source, base) {
 	const ctx = contextOf(item, card, source);
@@ -2169,7 +2218,7 @@ function rowOf(item, source, card, now, base) {
 		category: item.category,
 		since: finite(timeMs(item.stageSince)),
 		observed,
-		stale: !resting && observed !== null && now - observed > 864e5,
+		stale: !resting && (item.category === "stale" || observed !== null && now - observed > 864e5),
 		links: rowLinks(item, card, source, base)
 	};
 }
@@ -2184,7 +2233,8 @@ function landedOf(overview, tab, now) {
 			if (!inTab(tab, item, source.id)) continue;
 			let at = null;
 			if (isClosed(item)) {
-				if (item.closedAs ? item.closedAs === "landed" : !RENAMED.test(item.key) && !open.has(item.key)) at = finite(timeMs(item.closedAt)) ?? finite(timeMs(item.observedAt));
+				const as = item.closedAs?.trim().toLowerCase() ?? "";
+				if (CLOSES.includes(as) ? as === "landed" : !CLOSED_SUFFIX.test(item.key) && !open.has(item.key)) at = finite(timeMs(item.closedAt)) ?? finite(timeMs(item.observedAt));
 			} else {
 				const stage = parseStage(item.stage);
 				if (stage.kind === "stage" && stage.name === "done") at = finite(timeMs(item.stageSince));
@@ -2214,7 +2264,7 @@ function progressOf(input) {
 	for (const source of overview.sources) {
 		const rows = [];
 		for (const item of source.items) {
-			if (isClosed(item)) continue;
+			if (isGone(item)) continue;
 			for (const t of CLIENT_FILTERS) if (inTab(t, item, source.id)) counts[t]++;
 			if (!inTab(filter, item, source.id)) continue;
 			rows.push(rowOf(item, source, cardBy.get(`${source.id}\u0000${item.key}`) ?? null, now, base));
@@ -2366,48 +2416,6 @@ function createStore(storage) {
 			for (const key of Object.values(KEYS)) remove(key);
 		}
 	};
-}
-// src/model/tray.ts
-
-var DONE_FOR_MS = 864e5;
-
-var sentOf = (e) => e.sentAt ?? e.at;
-
-var recent = (closedCards, now) => closedCards.filter((c) => now - utcMs(c.closedAt) <= DONE_FOR_MS);
-
-function stepOf(card, answers, acks) {
-	const latest = answers.filter((e) => e.item.cardId === card.cardId && taken(e)).reduce((a, e) => a && sentOf(a) > sentOf(e) ? a : e, null);
-	if (!latest) return null;
-	const { eventId, k } = latest;
-	return k !== void 0 && acks.some((a) => a.eventId === eventId && a.k === k) ? "received" : "sent";
-}
-
-function currentAnswers(answers, closedCards, cards) {
-	const sources = new Map(cards.map((c) => [c.cardId, c.source]));
-	const closes = closedCards.filter((c) => sources.get(c.cardId) === c.source);
-	if (!closes.length) return [...answers];
-	return answers.filter((e) => !closes.some((c) => c.cardId === e.item.cardId && sentOf(e) <= utcMs(c.closedAt)));
-}
-
-var CLOSED_SUFFIX = / \(closed, observed \d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,7})?)?(?:Z|[+-]\d{2}:\d{2})\)$/;
-
-function closedItemOf(overview, c) {
-	return overview.sources.find((s) => s.id === c.source)?.items.find((i) => i.category === "closed" && i.key.replace(CLOSED_SUFFIX, "") === c.workKey) ?? null;
-}
-
-function titleOf(overview, c) {
-	return closedItemOf(overview, c)?.title || c.workKey;
-}
-
-function doneCards(overview, answers, now) {
-	return recent(overview.closedCards, now).filter((c) => answers.some((e) => e.item.cardId === c.cardId && taken(e) && sentOf(e) <= utcMs(c.closedAt))).map((c) => ({
-		cardId: c.cardId,
-		source: c.source,
-		workKey: c.workKey,
-		title: titleOf(overview, c),
-		outcome: c.outcome,
-		closedAt: utcMs(c.closedAt)
-	})).sort((a, b) => b.closedAt - a.closedAt);
 }
 // src/model/markdown.ts
 var FENCE = /^ {0,3}```/;
@@ -2853,6 +2861,7 @@ function ProgressRow({ row, now, base }) {
 	return  a("li", {
 		class: "item progress-row",
 		"data-stage": stageAttr(row),
+		"data-category": row.category,
 		"data-stale": row.stale ? "true" : void 0,
 		children: [
 			 a("div", {
@@ -3150,9 +3159,7 @@ function SourceHead({ source, generatedAt, now }) {
 	});
 }
 
-function Overview({ overview, needsYou, open, onToggle, now }) {
-	const [filter, setFilter] = s("all");
-	const [query, setQuery] = s("");
+function Overview({ overview, needsYou, open, onToggle, filter, onFilter, query, onQuery, now }) {
 	const items = overview.sources.flatMap((s) => s.items);
 	const counts = overviewCounts(items);
 	const generated = when(overview.generatedAt, now);
@@ -3205,7 +3212,7 @@ function Overview({ overview, needsYou, open, onToggle, now }) {
 						type: "button",
 						"aria-pressed": filter === f.id,
 						onClick: () => {
-							setFilter(f.id);
+							onFilter(f.id);
 							onToggle(true);
 						},
 						children: f.label
@@ -3218,7 +3225,7 @@ function Overview({ overview, needsYou, open, onToggle, now }) {
 					autocomplete: "off",
 					value: query,
 					onInput: (e) => {
-						setQuery(e.currentTarget.value);
+						onQuery(e.currentTarget.value);
 						onToggle(true);
 					}
 				})]
@@ -4721,6 +4728,8 @@ function App({ broker: given } = {}) {
 	const [lastCard, setLastCard] = s(null);
 	const [linkNote, setLinkNote] = s(null);
 	const [overviewOpen, setOverviewOpen] = s(false);
+	const [overviewFilter, setOverviewFilter] = s("all");
+	const [overviewQuery, setOverviewQuery] = s("");
 	const [tab, setTab] = s(() => location.hash === PROGRESS_HASH ? "progress" : "cards");
 	const generation = _(0);
 	const pageAsked = _(0);
@@ -4892,6 +4901,7 @@ function App({ broker: given } = {}) {
 		const sections = Object.values(SECTIONS);
 		const onHash = () => {
 			if (location.hash === PROGRESS_HASH) return setTab("progress");
+			if (location.hash === "") return setTab("cards");
 			const id = location.hash.slice(1);
 			if (!sections.includes(id)) return;
 			if (id === SECTIONS.overview) setOverviewOpen(true);
@@ -5008,6 +5018,12 @@ function App({ broker: given } = {}) {
 		}
 	};
 	const pickTab = (t) => {
+		if (t === tab) return;
+		if (actions.held) {
+			setHoldHint(true);
+			setSaid(HOLD_HINT);
+			return;
+		}
 		setTab(t);
 		history.replaceState(history.state, "", location.pathname + location.search + (t === "progress" ? PROGRESS_HASH : ""));
 	};
@@ -5218,6 +5234,10 @@ function App({ broker: given } = {}) {
 						needsYou: split.needing.length,
 						open: overviewOpen,
 						onToggle: setOverviewOpen,
+						filter: overviewFilter,
+						onFilter: setOverviewFilter,
+						query: overviewQuery,
+						onQuery: setOverviewQuery,
 						now
 					})
 				] }),
@@ -6539,8 +6559,9 @@ textarea:focus-visible {
 }
 
 .progress .brief-list a[href] {
-  display: inline-block;
-  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--link);
   font-weight: 600;
 }
@@ -6551,9 +6572,6 @@ textarea:focus-visible {
   font-size: 0.85rem;
 }
 
-.progress-row {
-  --category: var(--active);
-}
 
 .progress-row[data-stage="planning"],
 .progress-row[data-stage="building"] {
