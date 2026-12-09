@@ -592,7 +592,7 @@ var T3_THREAD = /^https:\/\/t3\.example\.com\/[A-Za-z0-9._~-]+\/[A-Za-z0-9._~%-]
 function threadOf(card, item, source) {
 	if (card?.threadLink && T3_THREAD.test(card.threadLink)) return {
 		href: card.threadLink,
-		whose: "work"
+		whose: card.threadLink === source?.threadUrl ? "chief" : "work"
 	};
 	const linked = item?.links.find((l) => T3_THREAD.test(l.url))?.url;
 	if (linked) return {
@@ -2327,7 +2327,8 @@ function progressOf(input) {
 			const id = `${source.id}\u0000${item.key}`;
 			rows.push(rowOf(item, source, cardBy.get(id) ?? null, needsHugo.has(id), now, base));
 		}
-		const done = landed.filter((l) => l.source === source.id);
+		const active = new Set(rows.map((r) => r.key));
+		const done = landed.filter((l) => l.source === source.id && !active.has(l.key));
 		if (rows.length || done.length) groups.push({
 			id: source.id,
 			name: source.name,
@@ -3357,9 +3358,10 @@ function Answer({ accept = null, card, actions, usable, offReason, note, setNote
 	const heldElsewhere = actions.held !== null && !heldHere;
 	const offersNote = card.allowedIntents.includes("instruct") && (!threadOnly || heldHere !== null);
 	const length = [...note].length;
+	const heldId = heldItem?.item.itemId ?? null;
 	y(() => {
-		if (heldHere) undoRef.current?.focus();
-	}, [heldHere]);
+		if (heldId) undoRef.current?.focus();
+	}, [heldId]);
 	const taken$1 = entry?.state === "queued" && entry.item.cardRevision === card.cardRevision ? entry.item.note : null;
 	y(() => {
 		if (taken$1 !== null && taken$1 === note) onTaken();
@@ -4080,17 +4082,25 @@ function OthersLine({ w, now }) {
 	] });
 }
 
-function answerLine(card, r, now) {
-	const counted = new Set(r.answering.answers.map((a) => a.item.itemId));
-	const entry = r.answering.actions.outbox.entries.findLast((e) => e.item.cardId === card.cardId && counted.has(e.item.itemId));
-	return entry ? lineOf(entry, card, now).text || null : null;
+function answerLine(card, answering, now) {
+	const counted = new Set(answering.answers.map((a) => a.item.itemId));
+	const entry = answering.actions.outbox.entries.findLast((e) => e.item.cardId === card.cardId && counted.has(e.item.itemId));
+	return entry ? lineOf(entry, card, now) : null;
+}
+
+function replyOffered(card, hasThread, answering, now) {
+	if (!card?.allowedIntents.includes("instruct")) return false;
+	if (hasThread && threadOnly(card, null)) return false;
+	const line = answerLine(card, answering, now);
+	return !line || line.open;
 }
 function ProgressRow({ row, first, now, base, replying }) {
-	const card = row.card?.allowedIntents.includes("instruct") ? row.card : null;
 	const { answering } = replying;
 	const held = answering.actions.held;
-	const selected = card !== null && (replying.selected.has(card.cardId) || heldFor(held, card.cardId) !== null);
-	const line = card ? answerLine(card, replying, now) : null;
+	const heldHere = row.card !== null && heldFor(held, row.card.cardId) !== null;
+	const card = heldHere || replyOffered(row.card, row.thread !== null, answering, now) ? row.card : null;
+	const selected = card !== null && (replying.selected.has(card.cardId) || heldHere);
+	const line = row.card ? answerLine(row.card, answering, now)?.text || null : null;
 	return  a($, { children: [ a("tr", {
 		class: "progress-row",
 		"data-key": row.key,
@@ -4144,15 +4154,21 @@ function ProgressRow({ row, first, now, base, replying }) {
 								type: "checkbox",
 								checked: selected,
 								disabled: !answering.usable || held !== null,
-								"aria-label": `Select ${row.title}`,
 								onChange: () => replying.toggle(card)
 							}),
 							" ",
-							"Reply"
+							"Reply",
+							 a("span", {
+								class: "visually-hidden",
+								children: [" to ", row.title]
+							})
 						]
-					}) :  a("span", {
+					}) : row.card === null ?  a("span", {
 						class: "quiet-text row-nocard",
 						children: "No card: reply in T3."
+					}) : !line &&  a("span", {
+						class: "quiet-text row-nocard",
+						children: "Answer in T3."
 					}),
 					line &&  a("span", {
 						class: "row-answer",
@@ -4200,8 +4216,9 @@ function ProgressRow({ row, first, now, base, replying }) {
 function ReplyRow({ card, title, replying, held }) {
 	const heldItem = heldFor(held, card.cardId);
 	const note = heldItem ? heldItem.item.note : replying.notes.get(card.cardId) ?? "";
-	const picks = replying.picks.get(card.cardId) ?? [];
+	const picks = replying.picks(card);
 	const length = [...note].length;
+	const dropped = replying.answering.actions.draftsDropped.has(card.cardId);
 	return  a("tr", {
 		class: "reply-row",
 		"data-key": card.workKey,
@@ -4218,10 +4235,15 @@ function ReplyRow({ card, title, replying, held }) {
 						children: c.label
 					}, c.label))]
 				}, d.key ?? i) : null),
+				dropped &&  a("p", {
+					class: "quiet-text",
+					role: "status",
+					children: "Another device answered this card after your draft. The draft went."
+				}),
 				 a("label", {
 					class: "reply-note",
 					children: [
-						"Reply to ",
+						"Your reply to ",
 						title,
 						 a("textarea", {
 							rows: 2,
@@ -4346,12 +4368,11 @@ function SourceTable({ g, now, base, replying }) {
 	});
 }
 
-function BatchBar({ rows, replying }) {
+function BatchBar({ rows, replying, heldHere, onSend }) {
 	const { answering } = replying;
 	const { actions } = answering;
 	const undoRef = _(null);
 	const held = actions.held;
-	const heldHere = held !== null && rows.some((r) => heldFor(held, r.card.cardId));
 	y(() => {
 		if (heldHere) undoRef.current?.focus();
 	}, [heldHere]);
@@ -4383,11 +4404,7 @@ function BatchBar({ rows, replying }) {
 			 a("button", {
 				type: "button",
 				disabled: !canSend,
-				onClick: () => actions.sendMany(rows.map((r) => ({
-					card: r.card,
-					note: r.note,
-					picks: replying.picks.get(r.card.cardId) ?? []
-				})), answering.brokerTakesKeys),
+				onClick: onSend,
 				children: ["Send ", plural(n, "reply", "replies")]
 			}),
 			empty &&  a("p", {
@@ -4416,40 +4433,59 @@ function BatchBar({ rows, replying }) {
 		})]
 	});
 }
-function useReplying(answering, groups) {
+function useReplying(answering, groups, now) {
 	const { actions } = answering;
 	const [selected, setSelected] = s(() =>  new Set());
 	const [notes, setNotes] = s(() =>  new Map());
-	const [picks, setPicks] = s(() =>  new Map());
+	const ownHeld = _( new Set());
+	const without = (ids) => (m) => new Map([...m].filter(([id]) => !ids.includes(id)));
 	const lastHeld = _(null);
 	y(() => {
 		const was = lastHeld.current;
 		lastHeld.current = actions.held;
 		if (!was || actions.held) return;
+		ownHeld.current =  new Set();
 		const gone = new Set(actions.outbox.entries.map((e) => e.item.itemId));
 		const sent = was.items.filter((h) => gone.has(h.item.itemId)).map((h) => h.item.cardId);
 		if (!sent.length) return;
-		const drop = (m) => new Map([...m].filter(([id]) => !sent.includes(id)));
 		setSelected((s) => new Set([...s].filter((id) => !sent.includes(id))));
-		setNotes(drop);
-		setPicks(drop);
+		setNotes(without(sent));
 	});
+	const dropped = actions.draftsDropped;
+	y(() => {
+		setNotes((m) => [...m].some(([id, n]) => n && dropped.has(id)) ? new Map([...m].map(([id, n]) => [id, dropped.has(id) ? "" : n])) : m);
+	}, [dropped]);
+	const seen =  new Set();
+	const chosen = groups.flatMap((g) => g.rows).filter((r) => {
+		if (!r.card || !selected.has(r.card.cardId) || seen.has(r.card.cardId)) return false;
+		seen.add(r.card.cardId);
+		return replyOffered(r.card, r.thread !== null, answering, now);
+	}).map((r) => ({
+		card: r.card,
+		note: notes.get(r.card.cardId) ?? ""
+	}));
 	return {
 		answering,
 		selected,
 		notes,
-		picks,
-		chosen: groups.flatMap((g) => g.rows.flatMap((r) => r.card ? [r.card] : [])).filter((c) => c.allowedIntents.includes("instruct") && selected.has(c.cardId)).map((card) => ({
-			card,
-			note: notes.get(card.cardId) ?? ""
-		})),
+		chosen,
+		heldHere: actions.held?.items.some((h) => ownHeld.current.has(h.item.cardId)) ?? false,
+		picks: (card) => actions.picks(card),
+		send: () => {
+			ownHeld.current = new Set(chosen.map((c) => c.card.cardId));
+			actions.sendMany(chosen.map((c) => ({
+				card: c.card,
+				note: c.note,
+				picks: actions.picks(c.card)
+			})), answering.brokerTakesKeys);
+		},
 		toggle: (card) => {
 			if (selected.has(card.cardId)) {
 				setSelected(new Set([...selected].filter((id) => id !== card.cardId)));
+				setNotes(without([card.cardId]));
 				return;
 			}
-			if (!notes.has(card.cardId)) setNotes(new Map(notes).set(card.cardId, actions.draft(card) ?? ""));
-			if (!picks.has(card.cardId)) setPicks(new Map(picks).set(card.cardId, actions.picks(card)));
+			setNotes(new Map(notes).set(card.cardId, actions.draft(card) ?? replyNote(card, actions.picks(card), "")));
 			setSelected( new Set([...selected, card.cardId]));
 		},
 		setNote: (card, note) => {
@@ -4457,9 +4493,7 @@ function useReplying(answering, groups) {
 			actions.setDraft(card, note);
 		},
 		pick: (card, decision, choice) => {
-			const before = picks.get(card.cardId) ?? actions.picks(card);
-			const next = card.decisions.map((_, i) => i === decision ? before[i] === choice ? null : choice : before[i] ?? null);
-			setPicks(new Map(picks).set(card.cardId, next));
+			const next = actions.picks(card).map((p, i) => i === decision ? p === choice ? null : choice : p);
 			actions.setPicks(card, next);
 			const note = noteAfterPick(card, next, notes.get(card.cardId) ?? "");
 			setNotes(new Map(notes).set(card.cardId, note));
@@ -4471,9 +4505,8 @@ function InProgress({ progress, tabs, generatedAt, now, base, answering }) {
 	const p = progress;
 	const othersCount = p.waiting.reduce((n, w) => n + w.rows.length, 0);
 	const generated = timeMs(generatedAt);
-	const replying = useReplying(answering, p.groups);
-	const held = answering.actions.held;
-	const showBar = replying.chosen.length > 0 || held !== null && replying.chosen.some((r) => heldFor(held, r.card.cardId));
+	const replying = useReplying(answering, p.groups, now);
+	const showBar = replying.chosen.length > 0 || replying.heldHere;
 	return  a("section", {
 		class: "progress",
 		id: "in-progress",
@@ -4569,7 +4602,9 @@ function InProgress({ progress, tabs, generatedAt, now, base, answering }) {
 			}),
 			showBar &&  a(BatchBar, {
 				rows: replying.chosen,
-				replying
+				replying,
+				heldHere: replying.heldHere,
+				onSend: replying.send
 			})
 		]
 	});
@@ -7145,10 +7180,6 @@ textarea:focus-visible {
   font-size: 0.85rem;
 }
 
-.row-answer {
-  color: var(--good);
-}
-
 .reply-row td {
   padding: 0 8px 12px;
   background: var(--card-bg);
@@ -7306,8 +7337,17 @@ textarea:focus-visible {
     background: transparent;
   }
 
+  
   .progress-row > [data-repeat] {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   
